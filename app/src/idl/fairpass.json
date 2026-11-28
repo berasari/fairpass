@@ -1,0 +1,576 @@
+{
+  "address": "Fg6PaFpoGXkYsidMpWTK6W2BeZ7FEfcYkg476zPFsLnS",
+  "metadata": {
+    "name": "fairpass",
+    "version": "0.1.0",
+    "spec": "0.1.0"
+  },
+  "instructions": [
+    {
+      "name": "initialize_course",
+      "discriminator": [
+        229,
+        46,
+        169,
+        255,
+        188,
+        154,
+        164,
+        190
+      ],
+      "accounts": [
+        {
+          "name": "creator",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "course",
+          "writable": true
+        },
+        {
+          "name": "creator_stats",
+          "writable": true
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "course_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "buy_course",
+      "discriminator": [
+        239,
+        228,
+        103,
+        223,
+        227,
+        159,
+        85,
+        149
+      ],
+      "accounts": [
+        {
+          "name": "buyer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "course"
+        },
+        {
+          "name": "creator_stats",
+          "writable": true
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "buyer_ata",
+          "writable": true
+        },
+        {
+          "name": "purchase",
+          "writable": true
+        },
+        {
+          "name": "escrow",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "unlock_module",
+      "discriminator": [
+        126,
+        112,
+        59,
+        139,
+        252,
+        175,
+        91,
+        62
+      ],
+      "accounts": [
+        {
+          "name": "buyer",
+          "signer": true
+        },
+        {
+          "name": "course"
+        },
+        {
+          "name": "creator_stats",
+          "writable": true
+        },
+        {
+          "name": "purchase",
+          "writable": true
+        },
+        {
+          "name": "escrow",
+          "writable": true
+        },
+        {
+          "name": "creator_ata",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "module_id",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "cancel_purchase",
+      "discriminator": [
+        47,
+        200,
+        220,
+        12,
+        114,
+        54,
+        229,
+        198
+      ],
+      "accounts": [
+        {
+          "name": "buyer",
+          "signer": true
+        },
+        {
+          "name": "course"
+        },
+        {
+          "name": "creator_stats",
+          "writable": true
+        },
+        {
+          "name": "purchase",
+          "writable": true
+        },
+        {
+          "name": "escrow",
+          "writable": true
+        },
+        {
+          "name": "buyer_ata",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Course",
+      "discriminator": [
+        206,
+        6,
+        78,
+        228,
+        163,
+        138,
+        241,
+        106
+      ]
+    },
+    {
+      "name": "Purchase",
+      "discriminator": [
+        33,
+        203,
+        1,
+        252,
+        231,
+        228,
+        8,
+        67
+      ]
+    },
+    {
+      "name": "CreatorStats",
+      "discriminator": [
+        239,
+        158,
+        112,
+        237,
+        227,
+        82,
+        97,
+        129
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "PurchaseCreated",
+      "discriminator": [
+        191,
+        130,
+        36,
+        167,
+        72,
+        167,
+        182,
+        97
+      ]
+    },
+    {
+      "name": "ModuleUnlocked",
+      "discriminator": [
+        146,
+        22,
+        181,
+        239,
+        4,
+        129,
+        100,
+        147
+      ]
+    },
+    {
+      "name": "PurchaseCancelled",
+      "discriminator": [
+        122,
+        89,
+        48,
+        93,
+        225,
+        220,
+        114,
+        129
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidModule",
+      "msg": "InvalidModule"
+    },
+    {
+      "code": 6001,
+      "name": "ModuleAlreadyUnlocked",
+      "msg": "ModuleAlreadyUnlocked"
+    },
+    {
+      "code": 6002,
+      "name": "ModuleOutOfOrder",
+      "msg": "ModuleOutOfOrder"
+    },
+    {
+      "code": 6003,
+      "name": "PurchaseNotActive",
+      "msg": "PurchaseNotActive"
+    },
+    {
+      "code": 6004,
+      "name": "WrongMint",
+      "msg": "WrongMint"
+    },
+    {
+      "code": 6005,
+      "name": "WrongTokenOwner",
+      "msg": "WrongTokenOwner"
+    },
+    {
+      "code": 6006,
+      "name": "WrongCreator",
+      "msg": "WrongCreator"
+    },
+    {
+      "code": 6007,
+      "name": "InsufficientBalance",
+      "msg": "InsufficientBalance"
+    },
+    {
+      "code": 6008,
+      "name": "InsufficientEscrow",
+      "msg": "InsufficientEscrow"
+    },
+    {
+      "code": 6009,
+      "name": "Unauthorized",
+      "msg": "Unauthorized"
+    },
+    {
+      "code": 6010,
+      "name": "MathOverflow",
+      "msg": "MathOverflow"
+    }
+  ],
+  "types": [
+    {
+      "name": "Course",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "course_id",
+            "type": "u64"
+          },
+          {
+            "name": "module_prices",
+            "type": {
+              "array": [
+                "u64",
+                3
+              ]
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Purchase",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "buyer",
+            "type": "pubkey"
+          },
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "course",
+            "type": "pubkey"
+          },
+          {
+            "name": "course_id",
+            "type": "u64"
+          },
+          {
+            "name": "total_paid",
+            "type": "u64"
+          },
+          {
+            "name": "remaining_escrow",
+            "type": "u64"
+          },
+          {
+            "name": "unlocked",
+            "type": {
+              "array": [
+                "bool",
+                3
+              ]
+            }
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "PurchaseStatus"
+              }
+            }
+          },
+          {
+            "name": "created_at",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PurchaseStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Active"
+          },
+          {
+            "name": "Cancelled"
+          },
+          {
+            "name": "Completed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CreatorStats",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "total_purchases",
+            "type": "u64"
+          },
+          {
+            "name": "unique_buyers",
+            "type": "u64"
+          },
+          {
+            "name": "module_1_unlocks",
+            "type": "u64"
+          },
+          {
+            "name": "module_2_unlocks",
+            "type": "u64"
+          },
+          {
+            "name": "module_3_unlocks",
+            "type": "u64"
+          },
+          {
+            "name": "cancelled_purchases",
+            "type": "u64"
+          },
+          {
+            "name": "total_refunded",
+            "type": "u64"
+          },
+          {
+            "name": "total_paid_to_creator",
+            "type": "u64"
+          },
+          {
+            "name": "escrow_held",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PurchaseCreated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "buyer",
+            "type": "pubkey"
+          },
+          {
+            "name": "purchase",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ModuleUnlocked",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "buyer",
+            "type": "pubkey"
+          },
+          {
+            "name": "purchase",
+            "type": "pubkey"
+          },
+          {
+            "name": "module_id",
+            "type": "u8"
+          },
+          {
+            "name": "transferred_amount",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PurchaseCancelled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "buyer",
+            "type": "pubkey"
+          },
+          {
+            "name": "purchase",
+            "type": "pubkey"
+          },
+          {
+            "name": "refunded_amount",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    }
+  ]
+}

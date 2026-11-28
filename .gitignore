@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Anchor / Solana build artifacts
+target/
+.anchor/
+test-ledger/
+
+# Environment files
+.env*
+!.env.example
+
+# Solana wallets and private keys
+id.json
+**/id.json
+*.keypair
+*.keypair.json
+*-keypair.json
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.tsbuildinfo

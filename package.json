@@ -1,0 +1,26 @@
+{
+  "name": "fairpass",
+  "private": true,
+  "scripts": {
+    "test:trust": "node --experimental-strip-types --test app/src/lib/*.test.ts",
+    "gen-idl": "node scripts/gen-idl.mjs",
+    "sync-idl": "cp target/idl/fairpass.json app/src/idl/fairpass.json",
+    "app:dev": "npm --prefix app run dev",
+    "app:build": "npm --prefix app run build",
+    "init-course": "ts-node -P tsconfig.json scripts/init-course.ts"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.31.1",
+    "@solana/spl-token": "^0.4.9"
+  },
+  "devDependencies": {
+    "@types/bn.js": "^5.1.0",
+    "@types/chai": "^4.3.0",
+    "@types/mocha": "^9.0.0",
+    "chai": "^4.3.4",
+    "mocha": "^9.0.3",
+    "ts-mocha": "^10.0.0",
+    "typescript": "^5.3.0",
+    "ts-node": "^10.9.2"
+  }
+}
